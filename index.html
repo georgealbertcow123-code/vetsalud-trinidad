@@ -1,0 +1,115 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VetSalud Trinidad | Gestión Veterinaria</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { margin: 0; background: #0f172a; color: #f8fafc; }
+    header { background: linear-gradient(90deg, #0284c7, #0d9488); padding: 1.5rem 2rem; text-align: center; }
+    header h1 { margin: 0; font-size: 1.8rem; }
+    header p { margin: 0.4rem 0 0; opacity: 0.9; font-size: 0.95rem; }
+    .container { max-width: 960px; margin: 2rem auto; padding: 0 1rem; display: grid; grid-template-columns: 1fr 1.4fr; gap: 1.5rem; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 1.5rem; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+    h2 { margin-top: 0; color: #38bdf8; font-size: 1.2rem; border-bottom: 1px solid #334155; padding-bottom: 0.6rem; }
+    label { display: block; margin-top: 0.9rem; font-size: 0.85rem; color: #cbd5e1; }
+    input, select { width: 100%; padding: 0.65rem; margin-top: 0.3rem; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; }
+    button { width: 100%; margin-top: 1.3rem; padding: 0.75rem; border: none; border-radius: 8px; background: #10b981; color: #052e16; font-weight: 700; cursor: pointer; font-size: 0.95rem; }
+    button:hover { background: #34d399; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.9rem; }
+    th, td { padding: 0.7rem; text-align: left; border-bottom: 1px solid #334155; }
+    th { color: #94a3b8; font-weight: 600; }
+    .badge { background: #0d9488; color: #ecfdf5; padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.78rem; }
+    footer { text-align: center; padding: 1.5rem; color: #94a3b8; font-size: 0.85rem; }
+    @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🐾 VetSalud Trinidad</h1>
+    <p>Sistema de Gestión Clínica, Citas y Control de Vacunas — Trinidad, Beni</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Registrar Nueva Cita</h2>
+      <form id="formCita">
+        <label>Nombre de la Mascota</label>
+        <input type="text" id="mascota" placeholder="Ej. Max" required />
+
+        <label>Propietario</label>
+        <input type="text" id="propietario" placeholder="Ej. Carlos Méndez" required />
+
+        <label>Fecha de Atención</label>
+        <input type="date" id="fecha" required />
+
+        <label>Servicio / Vacuna</label>
+        <select id="servicio">
+          <option value="Vacuna Antirrábica">Vacuna Antirrábica</option>
+          <option value="Vacuna Séxtuple">Vacuna Séxtuple</option>
+          <option value="Consulta General">Consulta General</option>
+          <option value="Desparasitación">Desparasitación</option>
+        </select>
+
+        <button type="submit">Guardar Cita</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Agenda de Citas y Vacunas</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Mascota</th>
+            <th>Propietario</th>
+            <th>Fecha</th>
+            <th>Servicio</th>
+          </tr>
+        </thead>
+        <tbody id="tablaCitas">
+          <tr>
+            <td><strong>Max</strong></td>
+            <td>Carlos Méndez</td>
+            <td>2026-12-12</td>
+            <td><span class="badge">Vacuna Antirrábica</span></td>
+          </tr>
+          <tr>
+            <td><strong>Luna</strong></td>
+            <td>María Fernanda Suárez</td>
+            <td>2026-12-14</td>
+            <td><span class="badge">Consulta General</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    Desarrollado por <strong>Camila Moye Candia</strong> &amp; <strong>Jorge Alberto Vaca Salvatierra</strong> | Control de Versiones con Git &amp; GitHub
+  </footer>
+
+  <script>
+    const form = document.getElementById('formCita');
+    const tabla = document.getElementById('tablaCitas');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const mascota = document.getElementById('mascota').value;
+      const propietario = document.getElementById('propietario').value;
+      const fecha = document.getElementById('fecha').value;
+      const servicio = document.getElementById('servicio').value;
+
+      const fila = document.createElement('tr');
+      fila.innerHTML = 
+        <td><strong></strong></td>
+        <td></td>
+        <td></td>
+        <td><span class="badge"></span></td>
+      ;
+      tabla.prepend(fila);
+      form.reset();
+    });
+  </script>
+</body>
+</html>
