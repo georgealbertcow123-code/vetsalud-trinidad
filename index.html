@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -14,9 +14,13 @@
     .kpi { background: rgba(15, 23, 42, 0.35); border: 1px solid rgba(255,255,255,0.2); padding: 0.55rem 1rem; border-radius: 10px; text-align: right; }
     .kpi span { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.85; }
     .kpi strong { font-size: 1.15rem; color: #fff; }
-    .container { max-width: 1260px; margin: 1.8rem auto; padding: 0 1.2rem; display: grid; grid-template-columns: 380px 1fr; gap: 1.5rem; }
+    .toolbar { max-width: 1260px; margin: 1rem auto 0; padding: 0 1.2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.6rem; }
+    .status-bar { font-size: 0.82rem; color: #94a3b8; }
+    .btn-tool { padding: 0.45rem 0.8rem; border: 1px solid #475569; border-radius: 8px; background: #1e293b; color: #e2e8f0; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .btn-tool:hover { background: #334155; }
+    .container { max-width: 1260px; margin: 1rem auto 1.8rem; padding: 0 1.2rem; display: grid; grid-template-columns: 380px 1fr; gap: 1.5rem; }
     .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 1.4rem; box-shadow: 0 12px 28px rgba(0,0,0,0.35); }
-    h2 { margin: 0 0 1rem; color: #38bdf8; font-size: 1.15rem; border-bottom: 1px solid #334155; padding-bottom: 0.6rem; display: flex; justify-content: space-between; align-items: center; }
+    h2 { margin: 0 0 1rem; color: #38bdf8; font-size: 1.15rem; border-bottom: 1px solid #334155; padding-bottom: 0.6rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
     label { display: block; margin-top: 0.75rem; font-size: 0.82rem; color: #cbd5e1; font-weight: 600; }
     input, select { width: 100%; padding: 0.6rem 0.75rem; margin-top: 0.28rem; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; font-size: 0.9rem; }
     input:focus, select:focus { outline: none; border-color: #38bdf8; }
@@ -35,21 +39,16 @@
     .actions { display: flex; gap: 0.35rem; flex-wrap: wrap; }
     .btn-sm { padding: 0.35rem 0.55rem; border: none; border-radius: 6px; font-size: 0.75rem; font-weight: 600; cursor: pointer; color: #fff; }
     .btn-inv { background: #0284c7; }
-    .btn-inv:hover { background: #0369a1; }
     .btn-card { background: #7c3aed; }
-    .btn-card:hover { background: #6d28d9; }
-    .btn-pay { background: #d97706; }
     .btn-del { background: #dc2626; }
 
-    /* Modal para Factura y Tarjeta de Mascota */
     .modal { display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.82); z-index: 50; align-items: center; justify-content: center; padding: 1rem; }
     .modal.open { display: flex; }
-    .modal-box { background: #ffffff; color: #0f172a; border-radius: 14px; max-width: 560px; width: 100%; padding: 1.8rem; box-shadow: 0 25px 50px rgba(0,0,0,0.6); position: relative; }
+    .modal-box { background: #ffffff; color: #0f172a; border-radius: 14px; max-width: 560px; width: 100%; padding: 1.8rem; box-shadow: 0 25px 50px rgba(0,0,0,0.6); }
     .modal-actions { display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 1.3rem; border-top: 1px solid #e2e8f0; padding-top: 1rem; }
     .btn-print { background: #0284c7; color: #fff; border: none; padding: 0.6rem 1.1rem; border-radius: 8px; font-weight: 700; cursor: pointer; }
     .btn-close { background: #64748b; color: #fff; border: none; padding: 0.6rem 1rem; border-radius: 8px; font-weight: 600; cursor: pointer; }
 
-    /* Estilos específicos de Factura */
     .inv-head { display: flex; justify-content: space-between; border-bottom: 2px solid #0284c7; padding-bottom: 0.8rem; margin-bottom: 1rem; }
     .inv-title { font-size: 1.3rem; font-weight: 800; color: #0284c7; }
     .inv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; font-size: 0.88rem; margin-bottom: 1rem; background: #f8fafc; padding: 0.8rem; border-radius: 8px; }
@@ -58,7 +57,6 @@
     .inv-table td { border-bottom: 1px solid #cbd5e1; padding: 0.6rem; color: #1e293b; }
     .inv-total { text-align: right; font-size: 1.15rem; font-weight: 800; color: #0f172a; }
 
-    /* Estilos específicos de Tarjeta / Carnet de Mascota */
     .pet-card { border: 2px solid #0d9488; border-radius: 12px; overflow: hidden; background: linear-gradient(135deg, #f0fdfa, #ffffff); }
     .pet-card-head { background: #0d9488; color: #fff; padding: 0.9rem 1.2rem; display: flex; justify-content: space-between; align-items: center; }
     .pet-card-body { padding: 1.2rem; display: grid; grid-template-columns: 95px 1fr; gap: 1rem; align-items: center; }
@@ -79,8 +77,8 @@
 <body>
   <header>
     <div>
-      <h1>🐾 VetSalud Trinidad — Gestión Integral</h1>
-      <p>Citas, Caja y Facturación, e Identificación Clínica de Mascotas | Trinidad, Beni</p>
+      <h1>VetSalud Trinidad — Gestion Integral</h1>
+      <p>Citas, Caja y Facturacion, e Identificacion Clinica de Mascotas | Trinidad, Beni</p>
     </div>
     <div class="kpis">
       <div class="kpi"><span>Ingresos Cobrados</span><strong id="kpiCobrado">0.00 Bs</strong></div>
@@ -89,9 +87,19 @@
     </div>
   </header>
 
+  <div class="toolbar">
+    <span class="status-bar" id="estadoGuardado">Listo</span>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <button type="button" class="btn-tool" onclick="exportarJSON()">Guardar respaldo (.json)</button>
+      <button type="button" class="btn-tool" onclick="document.getElementById('importFile').click()">Cargar respaldo (.json)</button>
+      <button type="button" class="btn-tool" onclick="restaurarDemo()">Restaurar ejemplo</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importarJSON(event)" />
+    </div>
+  </div>
+
   <main class="container">
     <section class="card">
-      <h2>Nueva Atención y Cobro</h2>
+      <h2>Nueva Atencion y Cobro</h2>
       <form id="formRegistro">
         <div class="row-2">
           <div>
@@ -99,15 +107,15 @@
             <input type="text" id="mascota" placeholder="Ej. Max" required />
           </div>
           <div>
-            <label>Especie / Raza</label>
+            <label>Especie / Raza *</label>
             <input type="text" id="especie" placeholder="Ej. Canino / Mestizo" required />
           </div>
         </div>
 
         <div class="row-2">
           <div>
-            <label>Peso / Edad</label>
-            <input type="text" id="datosBio" placeholder="Ej. 14 kg / 2 años" required />
+            <label>Peso / Edad *</label>
+            <input type="text" id="datosBio" placeholder="Ej. 14 kg / 2 anos" required />
           </div>
           <div>
             <label>Fecha *</label>
@@ -118,30 +126,30 @@
         <div class="row-2">
           <div>
             <label>Propietario *</label>
-            <input type="text" id="propietario" placeholder="Ej. Carlos Méndez" required />
+            <input type="text" id="propietario" placeholder="Ej. Carlos Mendez" required />
           </div>
           <div>
-            <label>CI / NIT (Factura)</label>
+            <label>CI / NIT (Factura) *</label>
             <input type="text" id="nit" placeholder="Ej. 5628410" required />
           </div>
         </div>
 
         <label>Servicio / Vacuna</label>
         <select id="servicio">
-          <option value="Vacuna Antirrábica|80">Vacuna Antirrábica — 80 Bs</option>
-          <option value="Vacuna Séxtuple|140">Vacuna Séxtuple — 140 Bs</option>
+          <option value="Vacuna Antirrabica|80">Vacuna Antirrabica — 80 Bs</option>
+          <option value="Vacuna Sextuple|140">Vacuna Sextuple — 140 Bs</option>
           <option value="Consulta General|100">Consulta General — 100 Bs</option>
-          <option value="Desparasitación Completa|65">Desparasitación Completa — 65 Bs</option>
-          <option value="Ecografía / Diagnóstico|220">Ecografía / Diagnóstico — 220 Bs</option>
+          <option value="Desparasitacion Completa|65">Desparasitacion Completa — 65 Bs</option>
+          <option value="Ecografia / Diagnostico|220">Ecografia / Diagnostico — 220 Bs</option>
         </select>
 
         <div class="row-2">
           <div>
-            <label>Monto (Bs.)</label>
+            <label>Monto (Bs.) *</label>
             <input type="number" id="monto" value="80" min="1" step="0.5" required />
           </div>
           <div>
-            <label>Método de Pago</label>
+            <label>Metodo de Pago</label>
             <select id="metodoPago">
               <option value="Efectivo">Efectivo</option>
               <option value="QR Simple">QR Simple</option>
@@ -157,20 +165,20 @@
           <option value="Pendiente">Pendiente de Cobro</option>
         </select>
 
-        <button type="submit" class="btn-primary">Registrar Atención y Generar Documentos</button>
+        <button type="submit" class="btn-primary">Registrar Atencion y Guardar</button>
       </form>
     </section>
 
     <section class="card">
       <h2>
-        <span>Historial Clínico, Pagos y Documentos</span>
-        <input type="text" id="buscador" class="search-bar" placeholder="Buscar mascota o dueño..." />
+        <span>Historial Clinico, Pagos y Documentos</span>
+        <input type="text" id="buscador" class="search-bar" placeholder="Buscar mascota o dueno..." />
       </h2>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>N°</th>
+              <th>N</th>
               <th>Mascota</th>
               <th>Propietario / NIT</th>
               <th>Servicio</th>
@@ -185,12 +193,11 @@
     </section>
   </main>
 
-  <!-- Modal para Exportar / Imprimir Factura o Tarjeta de Mascota -->
   <div id="modalDoc" class="modal">
     <div class="modal-box" id="printArea">
       <div id="modalContenido"></div>
       <div class="modal-actions">
-        <button class="btn-print" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+        <button class="btn-print" onclick="window.print()">Imprimir / Guardar PDF</button>
         <button class="btn-close" onclick="cerrarModal()">Cerrar</button>
       </div>
     </div>
@@ -201,14 +208,15 @@
   </footer>
 
   <script>
+    const CLAVE_STORAGE = 'vetsalud_trinidad_v2';
     const servicioSelect = document.getElementById('servicio');
     const montoInput = document.getElementById('monto');
     const fechaInput = document.getElementById('fecha');
+    const estadoGuardado = document.getElementById('estadoGuardado');
     fechaInput.valueAsDate = new Date();
 
     servicioSelect.addEventListener('change', () => {
-      const precio = servicioSelect.value.split('|')[1];
-      montoInput.value = precio;
+      montoInput.value = servicioSelect.value.split('|')[1];
     });
 
     const datosIniciales = [
@@ -216,11 +224,11 @@
         id: 1001,
         mascota: 'Max',
         especie: 'Canino / Labrador',
-        datosBio: '24 kg / 3 años',
+        datosBio: '24 kg / 3 anos',
         fecha: '2026-12-11',
-        propietario: 'Carlos Méndez',
+        propietario: 'Carlos Mendez',
         nit: '5628410',
-        servicio: 'Vacuna Antirrábica',
+        servicio: 'Vacuna Antirrabica',
         monto: 80,
         metodoPago: 'QR Simple',
         estadoPago: 'Pagado'
@@ -228,22 +236,46 @@
       {
         id: 1002,
         mascota: 'Luna',
-        especie: 'Felino / Siamés',
-        datosBio: '4.2 kg / 1 año',
+        especie: 'Felino / Siames',
+        datosBio: '4.2 kg / 1 ano',
         fecha: '2026-12-11',
-        propietario: 'María Fernanda Suárez',
+        propietario: 'Maria Fernanda Suarez',
         nit: '7641920',
-        servicio: 'Vacuna Séxtuple',
+        servicio: 'Vacuna Sextuple',
         monto: 140,
         metodoPago: 'Efectivo',
         estadoPago: 'Pendiente'
       }
     ];
 
-    let registros = JSON.parse(localStorage.getItem('vetsalud_registros')) || datosIniciales;
+    let memoriaRespaldo = JSON.parse(JSON.stringify(datosIniciales));
+
+    function cargarRegistros() {
+      try {
+        const raw = window.localStorage.getItem(CLAVE_STORAGE);
+        if (raw !== null) {
+          estadoGuardado.textContent = 'Guardado automatico activo (localStorage)';
+          return JSON.parse(raw);
+        }
+        window.localStorage.setItem(CLAVE_STORAGE, JSON.stringify(datosIniciales));
+        estadoGuardado.textContent = 'Guardado automatico activo (localStorage)';
+        return JSON.parse(JSON.stringify(datosIniciales));
+      } catch (err) {
+        estadoGuardado.textContent = 'Aviso: localStorage bloqueado en este modo; usa "Guardar respaldo (.json)"';
+        return memoriaRespaldo;
+      }
+    }
+
+    let registros = cargarRegistros();
 
     function guardarStorage() {
-      localStorage.setItem('vetsalud_registros', JSON.stringify(registros));
+      memoriaRespaldo = JSON.parse(JSON.stringify(registros));
+      try {
+        window.localStorage.setItem(CLAVE_STORAGE, JSON.stringify(registros));
+        estadoGuardado.textContent = 'Guardado en navegador (' + registros.length + ' registros) - ' + new Date().toLocaleTimeString();
+      } catch (err) {
+        estadoGuardado.textContent = 'Guardado en sesion (' + registros.length + ' registros) - Exporta .json si recargas';
+      }
     }
 
     function actualizarKPIs() {
@@ -260,37 +292,39 @@
       const q = filtro.toLowerCase();
 
       registros
-        .filter(r => r.mascota.toLowerCase().includes(q) || r.propietario.toLowerCase().includes(q) || String(r.id).includes(q))
+        .filter(r =>
+          String(r.mascota).toLowerCase().includes(q) ||
+          String(r.propietario).toLowerCase().includes(q) ||
+          String(r.id).includes(q)
+        )
         .forEach(r => {
           const tr = document.createElement('tr');
           const badgeEstado = r.estadoPago === 'Pagado'
-            ? <span class="badge badge-paid">Pagado ()</span>
-            : <span class="badge badge-pend" title="Clic para marcar como Pagado" onclick="marcarPagado()">Pendiente ↻</span>;
+            ? '<span class="badge badge-paid">Pagado (' + r.metodoPago + ')</span>'
+            : '<span class="badge badge-pend" title="Clic para marcar como Pagado" onclick="marcarPagado(' + r.id + ')">Pendiente</span>';
 
-          tr.innerHTML = 
-            <td><strong>#</strong></td>
-            <td><strong></strong><br><small style="color:#94a3b8"> · </small></td>
-            <td><br><small style="color:#94a3b8">NIT/CI: </small></td>
-            <td><span class="badge badge-srv"></span></td>
-            <td><strong> Bs</strong></td>
-            <td></td>
-            <td>
-              <div class="actions">
-                <button class="btn-sm btn-inv" onclick="verFactura()">🧾 Factura</button>
-                <button class="btn-sm btn-card" onclick="verTarjeta()">🪪 Tarjeta</button>
-                <button class="btn-sm btn-del" onclick="eliminarRegistro()">✕</button>
-              </div>
-            </td>
-          ;
+          tr.innerHTML =
+            '<td><strong>#' + r.id + '</strong></td>' +
+            '<td><strong>' + r.mascota + '</strong><br><small style="color:#94a3b8">' + r.especie + ' · ' + r.fecha + '</small></td>' +
+            '<td>' + r.propietario + '<br><small style="color:#94a3b8">NIT/CI: ' + r.nit + '</small></td>' +
+            '<td><span class="badge badge-srv">' + r.servicio + '</span></td>' +
+            '<td><strong>' + Number(r.monto).toFixed(2) + ' Bs</strong></td>' +
+            '<td>' + badgeEstado + '</td>' +
+            '<td><div class="actions">' +
+              '<button type="button" class="btn-sm btn-inv" onclick="verFactura(' + r.id + ')">Factura</button>' +
+              '<button type="button" class="btn-sm btn-card" onclick="verTarjeta(' + r.id + ')">Tarjeta</button>' +
+              '<button type="button" class="btn-sm btn-del" onclick="eliminarRegistro(' + r.id + ')">X</button>' +
+            '</div></td>';
           tbody.appendChild(tr);
         });
+
       actualizarKPIs();
     }
 
     document.getElementById('formRegistro').addEventListener('submit', (e) => {
       e.preventDefault();
       const nuevo = {
-        id: registros.length ? Math.max(...registros.map(r => r.id)) + 1 : 1001,
+        id: registros.length ? Math.max(...registros.map(r => Number(r.id) || 1000)) + 1 : 1001,
         mascota: document.getElementById('mascota').value.trim(),
         especie: document.getElementById('especie').value.trim(),
         datosBio: document.getElementById('datosBio').value.trim(),
@@ -298,7 +332,7 @@
         propietario: document.getElementById('propietario').value.trim(),
         nit: document.getElementById('nit').value.trim(),
         servicio: servicioSelect.value.split('|')[0],
-        monto: parseFloat(montoInput.value),
+        monto: parseFloat(montoInput.value) || 0,
         metodoPago: document.getElementById('metodoPago').value,
         estadoPago: document.getElementById('estadoPago').value
       };
@@ -327,79 +361,82 @@
       renderTabla(document.getElementById('buscador').value);
     }
 
+    function exportarJSON() {
+      const blob = new Blob([JSON.stringify(registros, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'vetsalud_trinidad_datos.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importarJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (Array.isArray(parsed)) {
+            registros = parsed;
+            guardarStorage();
+            renderTabla(document.getElementById('buscador').value);
+          }
+        } catch (err) {
+          alert('Archivo JSON invalido');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function restaurarDemo() {
+      registros = JSON.parse(JSON.stringify(datosIniciales));
+      guardarStorage();
+      renderTabla(document.getElementById('buscador').value);
+    }
+
     function verFactura(id) {
       const r = registros.find(item => item.id === id);
       if (!r) return;
-      const html = 
-        <div class="inv-head">
-          <div>
-            <div class="inv-title">🐾 VETSALUD TRINIDAD</div>
-            <small>Clínica Veterinaria y Farmacia Animal<br>Trinidad, Beni - Bolivia | NIT: 1028495021</small>
-          </div>
-          <div style="text-align:right">
-            <strong>FACTURA / RECIBO N° 00</strong><br>
-            <small>Fecha: </small><br>
-            <small>Estado: <strong></strong></small>
-          </div>
-        </div>
-        <div class="inv-grid">
-          <div><strong>Cliente:</strong> </div>
-          <div><strong>NIT / CI:</strong> </div>
-          <div><strong>Paciente:</strong>  ()</div>
-          <div><strong>Forma de Pago:</strong> </div>
-        </div>
-        <table class="inv-table">
-          <thead>
-            <tr><th>Cant.</th><th>Descripción del Servicio</th><th>P. Unit (Bs)</th><th>Subtotal (Bs)</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>1</td>
-              <td> — Atención clínica veterinaria</td>
-              <td></td>
-              <td></td>
-            </tr>
-          </tbody>
-        </table>
-        <div class="inv-total">TOTAL A PAGAR:  Bs.</div>
-        <p style="font-size:0.78rem; color:#64748b; margin-top:0.8rem;">Documento generado digitalmente por VetSalud Trinidad. Gracias por cuidar la salud de su mascota.</p>
-      ;
-      document.getElementById('modalContenido').innerHTML = html;
+      document.getElementById('modalContenido').innerHTML =
+        '<div class="inv-head">' +
+          '<div><div class="inv-title">VETSALUD TRINIDAD</div><small>Clinica Veterinaria y Farmacia Animal<br>Trinidad, Beni - Bolivia | NIT: 1028495021</small></div>' +
+          '<div style="text-align:right"><strong>FACTURA / RECIBO N 00' + r.id + '</strong><br><small>Fecha: ' + r.fecha + '</small><br><small>Estado: <strong>' + r.estadoPago.toUpperCase() + '</strong></small></div>' +
+        '</div>' +
+        '<div class="inv-grid">' +
+          '<div><strong>Cliente:</strong> ' + r.propietario + '</div>' +
+          '<div><strong>NIT / CI:</strong> ' + r.nit + '</div>' +
+          '<div><strong>Paciente:</strong> ' + r.mascota + ' (' + r.especie + ')</div>' +
+          '<div><strong>Forma de Pago:</strong> ' + r.metodoPago + '</div>' +
+        '</div>' +
+        '<table class="inv-table"><thead><tr><th>Cant.</th><th>Descripcion del Servicio</th><th>P. Unit (Bs)</th><th>Subtotal (Bs)</th></tr></thead>' +
+        '<tbody><tr><td>1</td><td>' + r.servicio + ' — Atencion clinica veterinaria</td><td>' + Number(r.monto).toFixed(2) + '</td><td>' + Number(r.monto).toFixed(2) + '</td></tr></tbody></table>' +
+        '<div class="inv-total">TOTAL A PAGAR: ' + Number(r.monto).toFixed(2) + ' Bs.</div>';
       document.getElementById('modalDoc').classList.add('open');
     }
 
     function verTarjeta(id) {
       const r = registros.find(item => item.id === id);
       if (!r) return;
-      const historialMascota = registros.filter(item => item.mascota.toLowerCase() === r.mascota.toLowerCase());
-      const listaVax = historialMascota.map(h => <li><strong>:</strong>  ()</li>).join('');
-      const icono = r.especie.toLowerCase().includes('fel') || r.especie.toLowerCase().includes('gat') ? '🐱' : '🐶';
+      const historialMascota = registros.filter(item => String(item.mascota).toLowerCase() === String(r.mascota).toLowerCase());
+      const listaVax = historialMascota.map(h => '<li><strong>' + h.fecha + ':</strong> ' + h.servicio + ' (' + h.estadoPago + ')</li>').join('');
+      const icono = String(r.especie).toLowerCase().includes('fel') || String(r.especie).toLowerCase().includes('gat') ? 'CAT' : 'DOG';
 
-      const html = 
-        <div class="pet-card">
-          <div class="pet-card-head">
-            <div>
-              <strong style="font-size:1.1rem;">🪪 CARNET SANITARIO DE MASCOTA</strong><br>
-              <small>VetSalud Trinidad — Registro Oficial N° VS-</small>
-            </div>
-            <span style="font-weight:800; background:rgba(255,255,255,0.2); padding:0.25rem 0.6rem; border-radius:6px;">BENI - BO</span>
-          </div>
-          <div class="pet-card-body">
-            <div class="pet-avatar"></div>
-            <div class="pet-info">
-              <p><strong>Nombre:</strong> </p>
-              <p><strong>Especie / Raza:</strong> </p>
-              <p><strong>Peso / Edad:</strong> </p>
-              <p><strong>Propietario:</strong>  (CI: )</p>
-            </div>
-          </div>
-          <div class="pet-vax">
-            <strong style="color:#0f766e;">💉 Historial de Vacunas y Atenciones:</strong>
-            <ul style="margin:0.4rem 0 0; padding-left:1.2rem; color:#1e293b;"></ul>
-          </div>
-        </div>
-      ;
-      document.getElementById('modalContenido').innerHTML = html;
+      document.getElementById('modalContenido').innerHTML =
+        '<div class="pet-card">' +
+          '<div class="pet-card-head"><div><strong style="font-size:1.1rem;">CARNET SANITARIO DE MASCOTA</strong><br><small>VetSalud Trinidad — Registro Oficial N VS-' + r.id + '</small></div><span style="font-weight:800; background:rgba(255,255,255,0.2); padding:0.25rem 0.6rem; border-radius:6px;">BENI - BO</span></div>' +
+          '<div class="pet-card-body">' +
+            '<div class="pet-avatar">' + icono + '</div>' +
+            '<div class="pet-info">' +
+              '<p><strong>Nombre:</strong> ' + r.mascota + '</p>' +
+              '<p><strong>Especie / Raza:</strong> ' + r.especie + '</p>' +
+              '<p><strong>Peso / Edad:</strong> ' + r.datosBio + '</p>' +
+              '<p><strong>Propietario:</strong> ' + r.propietario + ' (CI: ' + r.nit + ')</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="pet-vax"><strong style="color:#0f766e;">Historial de Vacunas y Atenciones:</strong><ul style="margin:0.4rem 0 0; padding-left:1.2rem; color:#1e293b;">' + listaVax + '</ul></div>' +
+        '</div>';
       document.getElementById('modalDoc').classList.add('open');
     }
 
