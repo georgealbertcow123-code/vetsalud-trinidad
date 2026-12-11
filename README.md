@@ -4,5 +4,4 @@ Aplicación web para la gestión de clientes, mascotas, citas médicas, control 
 
 ## Integrantes del Equipo
 - Camila Moye Candia
-- Dilcia Guacherne Ipamo
 - Jorge Alberto Vaca Salvatierra
